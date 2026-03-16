@@ -66,9 +66,11 @@
   --surface: #141414;           /* Card backgrounds */
   --surface-hover: #1A1A1A;     /* Card hover state */
   --primary: #FFFFFF;           /* Primary text/accents */
+  
   --accent-orange: #FF3D00;     /* CTA buttons, key highlights - change for different accent */
   --accent-mint: #00FF94;       /* Secondary accents, glows */
   --accent-purple: #8B5CF6;     /* Tertiary accent for gradients */
+  
   --border: #1F1F1F;            /* Subtle borders */
   --border-hover: #333333;      /* Border hover state */
   --muted: #888888;             /* Muted/secondary text */
