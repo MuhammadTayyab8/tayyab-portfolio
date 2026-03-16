@@ -1,26 +1,416 @@
 @import "tailwindcss";
 
+/* 
+  ============================================
+  GLOBAL STYLES & TAILWIND CONFIGURATION
+  ============================================
+  
+  🎨 HOW TO CHANGE COLORS:
+  ------------------------
+  1. Update the CSS variables in :root below
+  2. Update the --color-* variables in @theme inline
+  3. For Tailwind config, colors are now defined here in v4
+  
+  Main Color Variables:
+  - --background: Main page background (currently #0A0A0A - near black)
+  - --foreground: Main text color (currently #FFFFFF - white)
+  - --surface: Card/section backgrounds (currently #141414)
+  - --primary: Primary accent (currently #FFFFFF)
+  - --accent-orange: CTA buttons, highlights (currently #FF3D00)
+  - --accent-mint: Secondary accents (currently #00FF94)
+  - --border: Subtle borders (currently #1F1F1F)
+  
+  📝 HOW TO CHANGE FONTS:
+  -----------------------
+  1. Import fonts from Google Fonts or local files in the @import section
+  2. Update --font-display, --font-body, --font-mono variables
+  3. Update --font-* in @theme inline block
+  
+  Current Fonts:
+  - --font-display: Clash Display (bold headlines)
+  - --font-body: Satoshi (body text)
+  - --font-mono: Space Mono (code/technical)
+*/
+
+/* Import Google Fonts - Uncomment and modify to change fonts */
+/* @import url('https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap'); */
+
+/* 
+  Alternative Font Imports (uncomment to use):
+  - Inter: https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap
+  - Poppins: https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap
+  - Montserrat: https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&display=swap
+  - Playfair Display: https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800;900&display=swap
+*/
+
+/* Local font face declarations - Add custom fonts here */
+/* Example:
+@font-face {
+  font-family: 'Clash Display';
+  src: url('/fonts/ClashDisplay-Semibold.woff2') format('woff2');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+*/
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* 
+    ============================================
+    COLOR PALETTE - DARK MODE
+    ============================================
+    Change these values to customize the entire color scheme
+  */
+  --background: #0A0A0A;        /* Main background - change for different dark shade */
+  --foreground: #FFFFFF;        /* Main text color */
+  --surface: #141414;           /* Card backgrounds */
+  --surface-hover: #1A1A1A;     /* Card hover state */
+  --primary: #FFFFFF;           /* Primary text/accents */
+  --accent-orange: #FF3D00;     /* CTA buttons, key highlights - change for different accent */
+  --accent-mint: #00FF94;       /* Secondary accents, glows */
+  --accent-purple: #8B5CF6;     /* Tertiary accent for gradients */
+  --border: #1F1F1F;            /* Subtle borders */
+  --border-hover: #333333;      /* Border hover state */
+  --muted: #888888;             /* Muted/secondary text */
+  --muted-bg: #0F0F0F;          /* Muted background sections */
+  
+  /* Font Family Variables */
+  --font-display: 'Clash Display', 'Arial Black', sans-serif;  /* Headlines - change display font here */
+  --font-body: 'Satoshi', system-ui, sans-serif;               /* Body text - change body font here */
+  --font-mono: 'Space Mono', monospace;                        /* Code/technical - change mono font here */
+  
+  /* Spacing */
+  /* ✅ Removed: Now using inline padding in components */
+  /* --section-padding: 80px; */
+  --container-max: 1200px;
+  
+  /* Transitions */
+  --transition-fast: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-base: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-slow: 0.5s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 @theme inline {
+  /* 
+    ============================================
+    TAILWIND V4 THEME CONFIGURATION
+    ============================================
+    These map CSS variables to Tailwind utility classes
+  */
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-surface: var(--surface);
+  --color-surface-hover: var(--surface-hover);
+  --color-primary: var(--primary);
+  --color-accent-orange: var(--accent-orange);
+  --color-accent-mint: var(--accent-mint);
+  --color-accent-purple: var(--accent-purple);
+  --color-border: var(--border);
+  --color-border-hover: var(--border-hover);
+  --color-muted: var(--muted);
+  --color-muted-bg: var(--muted-bg);
+  
+  --font-display: var(--font-display);
+  --font-body: var(--font-body);
+  --font-mono: var(--font-mono);
+  
+  --spacing-section: var(--section-padding);
+  --spacing-container: var(--container-max);
+  
+  --transition-fast: var(--transition-fast);
+  --transition-base: var(--transition-base);
+  --transition-slow: var(--transition-slow);
+  
+  /* Custom shadows */
+  --shadow-glow-orange: 0 0 40px rgba(255, 61, 0, 0.3);
+  --shadow-glow-mint: 0 0 40px rgba(0, 255, 148, 0.3);
+  --shadow-card: 0 4px 24px rgba(0, 0, 0, 0.3);
+  --shadow-card-hover: 0 8px 40px rgba(0, 0, 0, 0.5);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* Reset & Base Styles */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  /* ✅ Removed: margin: 0 was overriding Tailwind utilities */
+  /* margin: 0; */
+  /* padding: 0; */
+}
+
+html {
+  scroll-behavior: smooth;
+  /* Hide scrollbar but keep functionality */
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+html::-webkit-scrollbar {
+  display: none;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-body);
+  line-height: 1.6;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Selection color */
+::selection {
+  background: var(--accent-orange);
+  color: var(--foreground);
+}
+
+/* Focus styles */
+:focus-visible {
+  outline: 2px solid var(--accent-orange);
+  outline-offset: 2px;
+}
+
+/* 
+  ============================================
+  CUSTOM UTILITY CLASSES
+  ============================================
+*/
+
+/* Gradient text utility */
+.gradient-text {
+  background: linear-gradient(135deg, var(--foreground) 0%, var(--accent-mint) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Glow effect utility */
+.glow-orange {
+  box-shadow: var(--shadow-glow-orange);
+}
+
+.glow-mint {
+  box-shadow: var(--shadow-glow-mint);
+}
+
+/* Container utility */
+.container-custom {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* Section padding utility */
+.section-padding {
+  padding: var(--section-padding) 0;
+}
+
+/* 
+  ============================================
+  GRAIN OVERLAY EFFECT
+  ============================================
+  Adds subtle noise texture for depth
+*/
+.grain-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.03;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+}
+
+/* 
+  ============================================
+  CUSTOM CURSOR STYLES
+  ============================================
+*/
+.custom-cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 20px;
+  height: 20px;
+  border: 2px solid var(--accent-orange);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 10000;
+  transform: translate(-50%, -50%);
+  transition: width 0.3s, height 0.3s, background-color 0.3s;
+  mix-blend-mode: difference;
+}
+
+.custom-cursor.hovered {
+  width: 50px;
+  height: 50px;
+  background-color: var(--accent-orange);
+  opacity: 0.5;
+}
+
+.custom-cursor-dot {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 6px;
+  height: 6px;
+  background-color: var(--accent-orange);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 10001;
+  transform: translate(-50%, -50%);
+}
+
+/* Hide custom cursor on touch devices */
+@media (pointer: coarse) {
+  .custom-cursor,
+  .custom-cursor-dot {
+    display: none;
+  }
+}
+
+/* 
+  ============================================
+  TYPOGRAPHY UTILITIES
+  ============================================
+*/
+.text-display {
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+
+.text-body {
+  font-family: var(--font-body);
+  font-weight: 400;
+  line-height: 1.7;
+}
+
+.text-mono {
+  font-family: var(--font-mono);
+  font-weight: 400;
+}
+
+/* 
+  ============================================
+  ANIMATION UTILITIES
+  ============================================
+*/
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-20px);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -1000px 0;
+  }
+  100% {
+    background-position: 1000px 0;
+  }
+}
+
+/* Animation utility classes */
+.animate-fade-in {
+  animation: fadeIn 0.6s ease-out forwards;
+}
+
+.animate-slide-up {
+  animation: slideUp 0.6s ease-out forwards;
+}
+
+.animate-slide-down {
+  animation: slideDown 0.6s ease-out forwards;
+}
+
+.animate-scale-in {
+  animation: scaleIn 0.6s ease-out forwards;
+}
+
+.animate-pulse {
+  animation: pulse 2s ease-in-out infinite;
+}
+
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
+
+/* 
+  ============================================
+  SCROLLBAR STYLING (Firefox)
+  ============================================
+*/
+.scrollbar-custom {
+  scrollbar-width: thin;
+  scrollbar-color: var(--border) var(--background);
+}
+
+/*
+  ============================================
+  RESPONSIVE UTILITIES
+  ============================================
+*/
+@media (max-width: 480px) {
+  .container-custom {
+    padding: 0 16px;
+  }
 }
