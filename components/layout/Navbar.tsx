@@ -145,7 +145,7 @@ export default function Navbar() {
 
             {/* Mobile Menu Button */}
             <button
-              className="md:hidden relative w-10 h-10 flex items-center justify-center"
+              className="md:hidden relative w-10 h-10 flex items-center justify-center z-50"
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
               aria-label="Toggle menu"
             >
@@ -197,7 +197,7 @@ export default function Navbar() {
 
             {/* Menu Content */}
             <motion.div
-              className="fixed inset-0 z-50 md:hidden flex items-center justify-center"
+              className="fixed inset-0 z-40 md:hidden flex items-center justify-center"
               initial={{ opacity: 0, scale: 0.95 }}
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.95 }}
